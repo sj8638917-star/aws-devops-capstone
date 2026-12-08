@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase | Online Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.cart {
+    background: #2563eb;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.controls input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.controls select {
+    min-width: 180px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.category {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.product h3 {
+    margin: 9px 0;
+}
+
+.price {
+    color: #15803d;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.product button {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #1e40af;
+}
+
+#noProducts {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ShopEase</div>
+    <div class="cart">🛒 Cart: <span id="cartCount">0</span></div>
+</header>
+
+<section class="hero">
+    <h1>Welcome to ShopEase</h1>
+    <p>Discover Amazing Products at Great Prices</p>
+</section>
+
+<main class="container">
+    <h2>Explore Our Products</h2>
+
+    <div class="controls">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+        >
+
+        <select id="category">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Home">Home & Kitchen</option>
+            <option value="Sports">Sports</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p id="noProducts">No products found.</p>
+</main>
+
+<footer>
+    <p>© 2026 ShopEase | AWS DevOps Capstone Project</p>
+</footer>
+
+<script>
+const products = [
+    {name:"Smartphone", category:"Electronics", price:15999, image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+    {name:"Laptop", category:"Electronics", price:49999, image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+    {name:"Headphones", category:"Electronics", price:1999, image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+    {name:"Smart Watch", category:"Electronics", price:2499, image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+
+    {name:"Men T-Shirt", category:"Fashion", price:799, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+    {name:"Women Jacket", category:"Fashion", price:1999, image:"https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=500"},
+    {name:"Sneakers", category:"Fashion", price:2999, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+    {name:"Backpack", category:"Fashion", price:1499, image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+
+    {name:"Sunglasses", category:"Accessories", price:999, image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
+    {name:"Wrist Watch", category:"Accessories", price:3499, image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"},
+    {name:"Wallet", category:"Accessories", price:699, image:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=500"},
+    {name:"Travel Bag", category:"Accessories", price:2199, image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+
+    {name:"Coffee Maker", category:"Home", price:2499, image:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"},
+    {name:"Table Lamp", category:"Home", price:1299, image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+    {name:"Chair", category:"Home", price:3999, image:"https://images.unsplash.com/photo-1503602642458-232111445657?w=500"},
+    {name:"Plant Pot", category:"Home", price:499, image:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500"},
+
+    {name:"Football", category:"Sports", price:899, image:"https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=500"},
+    {name:"Gym Dumbbells", category:"Sports", price:1499, image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500"},
+    {name:"Running Shoes", category:"Sports", price:2799, image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=500"},
+    {name:"Yoga Mat", category:"Sports", price:799, image:"https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=500"}
+];
+
+let cartCount = 0;
+
+function displayProducts() {
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+
+    const filtered = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(search);
+        const matchesCategory = category === "all" || product.category === category;
+        return matchesSearch && matchesCategory;
+    });
+
+    grid.innerHTML = "";
+
+    document.getElementById("noProducts").style.display =
+        filtered.length === 0 ? "block" : "none";
+
+    filtered.forEach(product => {
+        grid.innerHTML += `
+            <div class="product">
+                <img src="${product.image}" alt="${product.name}">
+                <div class="product-info">
+                    <span class="category">${product.category}</span>
+                    <h3>${product.name}</h3>
+                    <p class="price">₹${product.price.toLocaleString("en-IN")}</p>
+                    <button onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function addToCart() {
+    cartCount++;
+    document.getElementById("cartCount").textContent = cartCount;
+}
+
+document.getElementById("search").addEventListener("input", displayProducts);
+document.getElementById("category").addEventListener("change", displayProducts);
+
+displayProducts();
+</script>
+
+</body>
+</html>
