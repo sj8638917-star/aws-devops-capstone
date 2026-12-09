@@ -1,11 +1,11 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from flask_mysqldb import MySQL
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend"))
 
 # MySQL Configuration
 app.config["MYSQL_HOST"] = os.getenv("DB_HOST")
@@ -19,12 +19,7 @@ mysql = MySQL(app)
 
 @app.route("/")
 def home():
-    return jsonify({
-        "message": "Welcome to Enterprise E-Commerce Platform",
-        "status": "Success",
-        "project": "AWS DevOps Capstone"
-    })
-
+    return render_template("index.html")
 
 @app.route("/health")
 def health():

@@ -1,0 +1,39 @@
+services:
+  web:
+    build:
+      context: ./backend
+    container_name: shopease-backend
+    ports:
+      - '5000:5000'
+    environment:
+      DB_HOST: db
+      DB_USER: shopease_user
+      DB_PASSWORD: shopease_pass
+      DB_NAME: shopease_db
+      DB_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: shopease-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: shopease_db
+      MYSQL_USER: shopease_user
+      MYSQL_PASSWORD: shopease_pass
+    ports:
+      - '3307:3306'
+    volumes:
+      - shopease_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-prootpass123']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  shopease_mysql_data:
