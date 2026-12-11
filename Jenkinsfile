@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -10,15 +9,17 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('SSH Connection Test') {
             steps {
-                echo 'Build stage completed'
-            }
-        }
-
-        stage('Success') {
-            steps {
-                echo 'ShopEase Pipeline Successful!'
+                withCredentials([sshUserPrivateKey(
+                    credentialsId: 'ec2-ssh-key',
+                    keyFileVariable: 'SSH_KEY',
+                    usernameVariable: 'SSH_USER'
+                )]) {
+                    bat '''
+                        ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=no -o BatchMode=yes %SSH_USER%@13.233.102.248 "echo Jenkins-to-EC2-Connection-Success"
+                    '''
+                }
             }
         }
     }
