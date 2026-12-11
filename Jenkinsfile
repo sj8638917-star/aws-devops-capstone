@@ -19,7 +19,7 @@ pipeline {
                 )]) {
                     bat '''
                         icacls "%SSH_KEY%" /inheritance:r
-                        icacls "%SSH_KEY%" /grant:r "%USERNAME%:R"
+                        icacls "%SSH_KEY%" /grant:r "*S-1-5-18:R"
                         ssh -i "%SSH_KEY%" -o StrictHostKeyChecking=no -o BatchMode=yes %SSH_USER%@13.233.102.248 "echo Jenkins-to-EC2-Connection-Success"
                     '''
                 }
