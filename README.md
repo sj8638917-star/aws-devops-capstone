@@ -83,6 +83,7 @@ application using AWS Cloud and DevOps tools.
 \## Project Status
 
 Module 1 - Project Setup
+CI/CD Auto Deployment Test
 
 
 
