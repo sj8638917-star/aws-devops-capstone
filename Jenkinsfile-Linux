@@ -1,0 +1,59 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out ShopEase source code'
+                checkout scm
+            }
+        }
+
+        stage('SSH Connection Test') {
+            steps {
+                sshagent(credentials: ['ec2-ssh-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no \
+                        ubuntu@13.233.102.248 \
+                        "echo SSH Connection Successful"
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to EC2') {
+            steps {
+                sshagent(credentials: ['ec2-ssh-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no \
+                        ubuntu@13.233.102.248 \
+                        "cd ~/aws-devops-capstone && \
+                        git pull origin main && \
+                        docker compose up -d --build"
+                    '''
+                }
+            }
+        }
+
+        stage('Health Check') {
+            steps {
+                sh '''
+                    sleep 10
+                    curl -f http://13.233.102.248/health
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'ShopEase Deployment Successful!'
+        }
+
+        failure {
+            echo 'ShopEase Deployment Failed!'
+        }
+    }
+}
