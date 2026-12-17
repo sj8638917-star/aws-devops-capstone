@@ -1,0 +1,15 @@
+---
+- name: ShopEase Application Health Check
+  hosts: webservers
+
+  tasks:
+    - name: Check ShopEase backend health
+      uri:
+        url: http://127.0.0.1/health
+        method: GET
+        status_code: 200
+      register: health_result
+
+    - name: Display application health
+      debug:
+        msg: "ShopEase Status: {{ health_result.json.status }}"

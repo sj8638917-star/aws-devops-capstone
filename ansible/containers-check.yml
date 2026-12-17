@@ -1,0 +1,14 @@
+---
+- name: ShopEase Container Monitoring
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Check running Docker containers
+      command: docker ps
+      register: container_status
+      changed_when: false
+
+    - name: Display container information
+      debug:
+        msg: "{{ container_status.stdout_lines }}"

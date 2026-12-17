@@ -1,0 +1,23 @@
+---
+- name: ShopEase Docker Automation
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Check Docker version
+      command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      debug:
+        msg: "{{ docker_version.stdout }}"
+
+    - name: Check Docker service
+      command: systemctl is-active docker
+      register: docker_status
+      changed_when: false
+
+    - name: Display Docker service status
+      debug:
+        msg: "Docker service is {{ docker_status.stdout }}"
