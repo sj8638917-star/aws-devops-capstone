@@ -1,0 +1,30 @@
+
+PLAY [Install and configure Apache2 web server] ********************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host '13.233.102.248' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.20/reference_appendices/interpreter_discovery.html for more information.
+ok: [13.233.102.248]
+
+TASK [Update Ubuntu package repository] ****************************************
+changed: [13.233.102.248]
+
+TASK [Install Apache2 web server] **********************************************
+ok: [13.233.102.248]
+
+TASK [Start Apache2 service] ***************************************************
+ok: [13.233.102.248]
+
+TASK [Enable Apache2 service after reboot] *************************************
+ok: [13.233.102.248]
+
+TASK [Verify Apache2 service status] *******************************************
+ok: [13.233.102.248]
+
+TASK [Display Apache2 service status] ******************************************
+ok: [13.233.102.248] => {
+    "msg": "Apache2 service status: active"
+}
+
+PLAY RECAP *********************************************************************
+13.233.102.248             : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

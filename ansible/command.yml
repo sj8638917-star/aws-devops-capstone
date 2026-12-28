@@ -1,0 +1,39 @@
+---
+- name: Execute Linux Commands
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Display hostname
+      command: hostname
+      register: hostname_output
+      changed_when: false
+
+    - name: Display current date and time
+      command: date
+      register: date_output
+      changed_when: false
+
+    - name: Display logged-in user
+      command: whoami
+      register: user_output
+      changed_when: false
+
+    - name: Display disk usage
+      command: df -h
+      register: disk_output
+      changed_when: false
+
+    - name: Display memory usage
+      command: free -h
+      register: memory_output
+      changed_when: false
+
+    - name: Display all command outputs
+      debug:
+        msg:
+          - "Hostname: {{ hostname_output.stdout }}"
+          - "Date and Time: {{ date_output.stdout }}"
+          - "Logged-in User: {{ user_output.stdout }}"
+          - "Disk Usage: {{ disk_output.stdout }}"
+          - "Memory Usage: {{ memory_output.stdout }}"

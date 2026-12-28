@@ -1,0 +1,34 @@
+---
+- name: Create student user
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Create student user with home directory
+      user:
+        name: student
+        home: /home/student
+        create_home: yes
+        state: present
+
+    - name: Create practice directory
+      file:
+        path: /home/student/practice
+        state: directory
+        owner: student
+        group: student
+
+    - name: Check user exists
+      command: id student
+      register: user_result
+      changed_when: false
+
+    - name: Check practice directory
+      stat:
+        path: /home/student/practice
+      register: dir_result
+
+    - name: Show verification
+      debug:
+        msg: "User and practice directory created successfully"
+      when: user_result.rc == 0 and dir_result.stat.exists

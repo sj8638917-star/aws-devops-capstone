@@ -1,0 +1,26 @@
+---
+- name: Create and transfer a file
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Create ansible directory
+      file:
+        path: /tmp/ansible
+        state: directory
+
+    - name: Create welcome file with content
+      copy:
+        content: "Welcome to Ansible Practical Exam\n"
+        dest: /tmp/ansible/welcome.txt
+        mode: '0644'
+
+    - name: Verify file content
+      command: cat /tmp/ansible/welcome.txt
+      register: file_content
+      changed_when: false
+
+    - name: Display file content
+      debug:
+        msg: "{{ file_content.stdout }}"
+

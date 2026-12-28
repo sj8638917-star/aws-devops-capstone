@@ -1,0 +1,33 @@
+---
+- name: Install and configure Apache2 web server
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Update Ubuntu package repository
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install Apache2 web server
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: Start Apache2 service
+      ansible.builtin.service:
+        name: apache2
+        state: started
+
+    - name: Enable Apache2 service after reboot
+      ansible.builtin.service:
+        name: apache2
+        enabled: yes
+
+    - name: Verify Apache2 service status
+      ansible.builtin.command: systemctl is-active apache2
+      register: apache_status
+      changed_when: false
+
+    - name: Display Apache2 service status
+      ansible.builtin.debug:
+        msg: "Apache2 service status: {{ apache_status.stdout }}"
